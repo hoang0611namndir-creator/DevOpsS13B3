@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'backend'
+    # Spring Boot không dùng endpoint mặc định /metrics của Prometheus
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      # Trỏ từ container Prometheus ra máy Host.
+      # Nếu Backend nằm trên VPS khác: thay bằng '<IP_VPS>:8080'
+      - targets: ['host.docker.internal:8080']

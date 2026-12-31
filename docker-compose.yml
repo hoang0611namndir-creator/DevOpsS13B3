@@ -1,0 +1,10 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    extra_hosts:
+      # Cần cho Docker Engine trên Linux; Docker Desktop đã có sẵn tên này
+      - "host.docker.internal:host-gateway"
